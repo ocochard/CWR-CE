@@ -2,8 +2,12 @@
 int toInt(float fval);
 int toInt(double f);
 
-#ifdef __aarch64__
+#if defined(__aarch64__) || defined(__arm__)
+#if __has_include(<sse2neon/sse2neon.h>)
 #include <sse2neon/sse2neon.h>
+#else
+#include <sse2neon.h> // FreeBSD devel/sse2neon installs it unprefixed
+#endif
 #else
 #include <xmmintrin.h>
 #endif
